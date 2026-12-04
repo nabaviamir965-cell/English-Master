@@ -2,285 +2,336 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172554">
-  <title>English Master | آموزش جامع زبان انگلیسی</title>
-
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f3f6fc;
-      color: #172554;
-      line-height: 1.9;
-    }
-    header {
-      background: #172554;
-      color: white;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand { font-size: 23px; font-weight: bold; }
-    .brand span { color: #60a5fa; }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 18px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .login {
-      background: white;
-      color: #172554;
-      font-weight: bold;
-    }
-    main {
-      width: 92%;
-      max-width: 1050px;
-      margin: 28px auto;
-    }
-    .hero {
-      background: linear-gradient(120deg, #172554, #2563eb);
-      color: white;
-      padding: 35px 25px;
-      border-radius: 20px;
-      margin-bottom: 22px;
-    }
-    .hero h1 { font-size: 28px; margin: 0 0 10px; }
-    .hero p { color: #dbeafe; margin: 0 0 20px; }
-    .hero button {
-      background: #fbbf24;
-      color: #172554;
-      font-weight: bold;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 25px;
-    }
-    .stat, .panel, .chapter, .lesson {
-      background: white;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 3px 12px #1725540d;
-    }
-    .stat { text-align: center; }
-    .stat strong { display: block; font-size: 23px; color: #2563eb; }
-    h2 { font-size: 21px; }
-    .chapter { margin-bottom: 12px; }
-    .chapter-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: bold;
-    }
-    .tag {
-      font-size: 12px;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 3px 9px;
-      border-radius: 20px;
-    }
-    .lessons {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-top: 12px;
-    }
-    .lesson {
-      padding: 10px 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: none;
-      text-align: right;
-      color: #172554;
-    }
-    .lesson.open {
-      border-color: #2563eb;
-      cursor: pointer;
-    }
-    .lesson.locked {
-      color: #94a3b8;
-      background: #f8fafc;
-      cursor: not-allowed;
-    }
-    #lessonPanel {
-      display: none;
-      margin-top: 22px;
-    }
-    .example {
-      background: #eff6ff;
-      border-right: 4px solid #2563eb;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 8px;
-      direction: ltr;
-      text-align: left;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
-    @media(max-width:600px) {
-      .stats { grid-template-columns: 1fr; }
-      .lessons { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 23px; }
-      header { padding: 15px 4%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17243b">
+<title>English Master | یادگیری هوشمند زبان</title>
+<style>
+:root{
+  --navy:#17243b;
+  --navy2:#263956;
+  --gold:#c6a15b;
+  --cream:#f6f2e9;
+  --white:#fffdf8;
+  --text:#263247;
+  --muted:#7c8490;
+  --green:#718b75;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.9;
+}
+button{font-family:inherit;cursor:pointer}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:3px solid var(--gold);
+}
+.brand{font-size:22px;font-weight:bold;letter-spacing:.3px}
+.brand span{color:var(--gold)}
+.header-actions{display:flex;gap:9px;align-items:center}
+.coin{
+  color:#f4d99e;
+  border:1px solid #8e7548;
+  border-radius:30px;
+  padding:5px 12px;
+  font-size:13px;
+}
+.login{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:7px;
+  padding:9px 13px;
+  font-weight:bold;
+}
+main{width:92%;max-width:1100px;margin:30px auto}
+.hero{
+  background:linear-gradient(120deg,#17243b,#304968);
+  color:white;
+  padding:38px 30px;
+  border-radius:15px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #b99a61;
+  box-shadow:0 12px 30px #17243b18;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  border:1px solid #c6a15b55;
+  border-radius:50%;
+  left:-65px;top:-75px;
+}
+.eyebrow{color:#e2c58e;font-size:13px}
+.hero h1{font-size:27px;margin:8px 0}
+.hero p{color:#e2e6ed;margin:0 0 20px;max-width:600px}
+.primary{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:11px 20px;
+  border-radius:7px;
+  font-weight:bold;
+}
+.section-title{
+  font-size:21px;
+  color:var(--navy);
+  margin:30px 0 13px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:22px 0;
+}
+.stat,.panel,.chapter,.lesson-panel{
+  background:var(--white);
+  border:1px solid #e5ddcd;
+  border-radius:11px;
+  box-shadow:0 5px 16px #17243b08;
+}
+.stat{text-align:center;padding:17px 10px}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:var(--gold);
+}
+.stat span{font-size:13px;color:var(--muted)}
+.panel{padding:20px;margin:18px 0}
+.panel h2{font-size:19px;margin:0 0 7px;color:var(--navy)}
+.panel p{margin:0;color:var(--muted);font-size:14px}
+.progress-track{
+  height:9px;background:#e9e3d8;border-radius:20px;
+  margin-top:14px;overflow:hidden;
+}
+.progress-fill{width:0%;height:100%;background:var(--gold)}
+.chapter{
+  padding:17px;
+  margin-bottom:13px;
+  border-right:4px solid var(--gold);
+}
+.chapter-title{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;font-weight:bold;
+  color:var(--navy);
+}
+.tag{
+  font-size:11px;color:#8a7044;
+  background:#f3ead8;padding:3px 10px;
+  border-radius:20px;white-space:nowrap;
+}
+.lessons{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:9px;margin-top:13px;
+}
+.lesson{
+  background:#fbf9f4;border:1px solid #e6dfd2;
+  border-radius:7px;padding:11px;
+  text-align:right;color:var(--text);
+  font-size:13px;
+}
+.lesson.open{border-color:var(--gold);color:var(--navy)}
+.lesson.locked{color:#a5a5a5;background:#f3f1ec}
+.lesson-panel{display:none;padding:22px;margin-top:20px}
+.lesson-panel h2{color:var(--navy)}
+.example{
+  direction:ltr;text-align:left;
+  background:#f1eee6;border-left:4px solid var(--gold);
+  padding:12px;border-radius:6px;margin:12px 0;
+  font-weight:bold;color:var(--navy);
+}
+.secondary{
+  background:#e9e5dc;color:var(--navy);
+  border:0;border-radius:7px;padding:10px 16px;
+  margin:5px;
+}
+.lexi-card{
+  display:flex;align-items:center;gap:17px;
+  background:var(--navy);color:white;
+  border-radius:12px;padding:18px;
+}
+.lexi-avatar{
+  width:76px;height:76px;flex-shrink:0;
+  border-radius:50%;background:#eaf2fb;
+  display:grid;place-items:center;font-size:42px;
+  border:3px solid var(--gold);
+}
+.lexi-card h3{margin:0;color:#f1d49a}
+.lexi-card p{margin:3px 0;color:#e0e5ec;font-size:13px}
+footer{
+  text-align:center;padding:25px;
+  color:var(--muted);font-size:12px;
+  border-top:1px solid #e5ddcd;margin-top:35px;
+}
+@media(max-width:600px){
+  header{padding:13px 4%}
+  .brand{font-size:18px}
+  .login{font-size:12px;padding:8px}
+  .coin{font-size:11px;padding:5px 8px}
+  main{width:93%;margin:20px auto}
+  .hero{padding:27px 20px}
+  .hero h1{font-size:22px}
+  .stats{gap:7px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:21px}
+  .stat span{font-size:11px}
+  .lessons{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="brand">English <span>Master</span></div>
+
+<header>
+  <div class="brand">English <span>Master</span></div>
+  <div class="header-actions">
+    <div class="coin">🪙 ۰ سکه</div>
     <button class="login" onclick="accountMessage()">ورود / ثبت‌نام</button>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>یادگیری زبان انگلیسی از صفر تا پیشرفته</h1>
-      <p>یک مسیر آموزشی مرحله‌به‌مرحله، همراه با درس، تمرین و آزمون</p>
-      <button onclick="document.getElementById('chapters').scrollIntoView({behavior:'smooth'})">
-        شروع یادگیری
-      </button>
-    </section>
+<main>
+  <section class="hero">
+    <div class="eyebrow">آموزش هوشمند زبان انگلیسی</div>
+    <h1>مسیر تسلط بر زبان انگلیسی از اینجا آغاز می‌شود</h1>
+    <p>یادگیری مرحله‌به‌مرحله، تمرین هدفمند و همراهی هوش مصنوعی در مسیر پیشرفت شما.</p>
+    <button class="primary" onclick="document.getElementById('chapters').scrollIntoView({behavior:'smooth'})">
+      شروع یادگیری
+    </button>
+  </section>
 
-    <section class="stats">
-      <div class="stat">
-        <strong>۱۲</strong>
-        فصل آموزشی
-      </div>
-      <div class="stat">
-        <strong>۰٪</strong>
-        پیشرفت اولیه
-      </div>
-      <div class="stat">
-        <strong>۱</strong>
-        درس باز
-      </div>
-    </section>
+  <section class="stats">
+    <div class="stat"><strong>۱۲</strong><span>فصل آموزشی</span></div>
+    <div class="stat"><strong>۰٪</strong><span>پیشرفت اولیه</span></div>
+    <div class="stat"><strong>۱</strong><span>درس باز</span></div>
+  </section>
 
-    <section class="panel">
-      <h2>مسیر یادگیری من</h2>
-      <p>درس‌ها به ترتیب باز می‌شوند. برای ورود به درس بعدی باید آزمون درس قبلی را با موفقیت بگذرانی.</p>
-    </section>
+  <section class="panel">
+    <h2>مسیر یادگیری من</h2>
+    <p>درس‌ها را به ترتیب پیش برو و با تمرین و آزمون، مهارت زبان انگلیسی خودت را تقویت کن.</p>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </section>
 
-    <section id="chapters">
-      <h2>فصل‌های آموزشی</h2>
-      <div id="chapterList"></div>
-    </section>
+  <h2 class="section-title">همراه آموزشی شما</h2>
+  <section class="lexi-card">
+    <div class="lexi-avatar">🤖</div>
+    <div>
+      <h3>Lexi</h3>
+      <p>معلم هوشمند زبان انگلیسی شما</p>
+      <p>قابلیت مکالمه صوتی در مراحل بعدی فعال می‌شود.</p>
+    </div>
+  </section>
 
-    <section id="lessonPanel" class="panel">
-      <h2>درس اول: آشنایی با ساختار جمله انگلیسی</h2>
-      <p>در این درس با ترتیب معمول کلمات در جمله انگلیسی آشنا می‌شوی.</p>
+  <section id="chapters">
+    <h2 class="section-title">فصل‌های آموزشی</h2>
+    <div id="chapterList"></div>
+  </section>
 
-      <h3>ساختار پایه جمله</h3>
-      <div class="example">
-        Subject + Verb + Object
-      </div>
+  <section id="lessonPanel" class="lesson-panel">
+    <h2>درس اول: آشنایی با ساختار جمله انگلیسی</h2>
+    <p>در این درس با ترتیب معمول کلمات در جمله انگلیسی آشنا می‌شوی.</p>
+    <h3>ساختار پایه جمله</h3>
+    <div class="example">Subject + Verb + Object</div>
+    <p><b>Subject:</b> فاعل؛ شخص یا چیزی که درباره آن صحبت می‌کنیم.</p>
+    <p><b>Verb:</b> فعل؛ کاری که انجام می‌شود یا حالتی که وجود دارد.</p>
+    <p><b>Object:</b> مفعول؛ چیزی که عمل روی آن انجام می‌شود.</p>
+    <h3>مثال‌ها</h3>
+    <div class="example">I learn English.</div>
+    <p>من انگلیسی یاد می‌گیرم.</p>
+    <div class="example">She watches movies.</div>
+    <p>او فیلم تماشا می‌کند.</p>
+    <h3>نکته مهم</h3>
+    <p>در جمله‌های ساده انگلیسی، معمولاً فاعل قبل از فعل قرار می‌گیرد.</p>
+    <button class="primary" onclick="examMessage()">آزمون این درس</button>
+    <button class="secondary" onclick="closeLesson()">بستن درس</button>
+  </section>
+</main>
 
-      <p><b>Subject:</b> فاعل؛ شخص یا چیزی که درباره آن صحبت می‌کنیم.</p>
-      <p><b>Verb:</b> فعل؛ کاری که انجام می‌شود یا حالتی که وجود دارد.</p>
-      <p><b>Object:</b> مفعول؛ چیزی که عمل روی آن انجام می‌شود.</p>
+<footer>
+  English Master | سامانه آموزش زبان انگلیسی
+</footer>
 
-      <h3>مثال‌ها</h3>
-      <div class="example">I learn English.</div>
-      <p>من انگلیسی یاد می‌گیرم.</p>
-      <div class="example">She watches movies.</div>
-      <p>او فیلم تماشا می‌کند.</p>
+<script>
+const chapterNames = [
+"پایه‌های زبان انگلیسی",
+"معرفی خود و مکالمات روزمره",
+"زمان حال در زبان انگلیسی",
+"زمان گذشته در زبان انگلیسی",
+"زمان آینده در زبان انگلیسی",
+"سؤال‌سازی و جمله‌های منفی",
+"افعال کمکی و افعال وجهی",
+"صفات، قیدها و مقایسه",
+"حروف اضافه و عبارت‌های کاربردی",
+"جملات شرطی و مجهول",
+"مکالمه و درک مطلب",
+"مرور جامع و تسلط پیشرفته"
+];
 
-      <h3>نکته مهم</h3>
-      <p>در جمله‌های ساده انگلیسی، معمولاً فاعل قبل از فعل قرار می‌گیرد.</p>
+const list = document.getElementById("chapterList");
 
-      <button onclick="alert('آزمون‌ها و سیستم ثبت نمره در مراحل بعد فعال می‌شوند.')">
-        آزمون این درس
-      </button>
-      <button onclick="closeLesson()" style="background:#e2e8f0;color:#172554">
-        بستن درس
-      </button>
-    </section>
-  </main>
+chapterNames.forEach((name, chapterIndex) => {
+  const chapter = document.createElement("div");
+  chapter.className = "chapter";
 
-  <footer>
-    English Master | سامانه آموزش زبان انگلیسی
-  </footer>
+  const title = document.createElement("div");
+  title.className = "chapter-title";
+  title.innerHTML =
+    `<span>فصل ${chapterIndex + 1}: ${name}</span>
+     <span class="tag">${chapterIndex === 0 ? "۱ درس باز" : "قفل شده"}</span>`;
 
-  <script>
-    const chapterNames = [
-      "پایه‌های زبان انگلیسی",
-      "معرفی خود و مکالمات روزمره",
-      "زمان حال در زبان انگلیسی",
-      "زمان گذشته در زبان انگلیسی",
-      "زمان آینده در زبان انگلیسی",
-      "سؤال‌سازی و جمله‌های منفی",
-      "افعال کمکی و افعال وجهی",
-      "صفات، قیدها و مقایسه",
-      "حروف اضافه و عبارت‌های کاربردی",
-      "جملات شرطی و مجهول",
-      "مکالمه و درک مطلب",
-      "مرور جامع و تسلط پیشرفته"
-    ];
+  chapter.appendChild(title);
 
-    const list = document.getElementById("chapterList");
+  const lessons = document.createElement("div");
+  lessons.className = "lessons";
 
-    chapterNames.forEach((name, chapterIndex) => {
-      const chapter = document.createElement("div");
-      chapter.className = "chapter";
+  for (let i = 1; i <= 5; i++) {
+    const lesson = document.createElement("button");
 
-      const title = document.createElement("div");
-      title.className = "chapter-title";
-      title.innerHTML =
-        `<span>فصل ${chapterIndex + 1}: ${name}</span>
-         <span class="tag">${chapterIndex === 0 ? "۱ درس باز" : "قفل شده"}</span>`;
-
-      chapter.appendChild(title);
-
-      const lessons = document.createElement("div");
-      lessons.className = "lessons";
-
-      for (let i = 1; i <= 5; i++) {
-        const lesson = document.createElement("button");
-
-        if (chapterIndex === 0 && i === 1) {
-          lesson.className = "lesson open";
-          lesson.textContent = "🔓 درس ۱: آشنایی با ساختار جمله";
-          lesson.onclick = openLesson;
-        } else {
-          lesson.className = "lesson locked";
-          lesson.textContent = `🔒 درس ${i}: پس از تکمیل درس قبلی باز می‌شود`;
-          lesson.disabled = true;
-        }
-
-        lessons.appendChild(lesson);
-      }
-
-      chapter.appendChild(lessons);
-      list.appendChild(chapter);
-    });
-
-    function openLesson() {
-      const panel = document.getElementById("lessonPanel");
-      panel.style.display = "block";
-      panel.scrollIntoView({behavior:"smooth"});
+    if (chapterIndex === 0 && i === 1) {
+      lesson.className = "lesson open";
+      lesson.textContent = "🔓 درس ۱: آشنایی با ساختار جمله";
+      lesson.onclick = openLesson;
+    } else {
+      lesson.className = "lesson locked";
+      lesson.textContent = `🔒 درس ${i}: پس از تکمیل درس قبلی باز می‌شود`;
+      lesson.disabled = true;
     }
 
-    function closeLesson() {
-      document.getElementById("lessonPanel").style.display = "none";
-    }
+    lessons.appendChild(lesson);
+  }
 
-    function accountMessage() {
-      alert("اتصال ثبت‌نام و ورود واقعی کاربران در مرحله اتصال پایگاه داده فعال می‌شود.");
-    }
-  </script>
+  chapter.appendChild(lessons);
+  list.appendChild(chapter);
+});
+
+function openLesson() {
+  const panel = document.getElementById("lessonPanel");
+  panel.style.display = "block";
+  panel.scrollIntoView({behavior:"smooth"});
+}
+
+function closeLesson() {
+  document.getElementById("lessonPanel").style.display = "none";
+}
+
+function accountMessage() {
+  alert("سیستم ورود و ثبت‌نام در مراحل بعدی فعال می‌شود.");
+}
+
+function examMessage() {
+  alert("آزمون واقعی و ثبت نمره در مراحل بعدی فعال می‌شود.");
+}
+</script>
 </body>
 </html>
