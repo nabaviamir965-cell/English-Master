@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>English Master | آموزش زبان انگلیسی</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-block { width: 100%; padding: 14px; font-size: 16px; }
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 50%, #10b981 100%);
+      color: white;
+      padding: 48px 16px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero p {
+      opacity: 0.9;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+    .section { padding: 32px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .stage-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .stage-open { background: #e0e7ff; color: #4338ca; }
+    .stage-locked { background: #f1f5f9; color: #94a3b8; }
+    .stage-info { flex: 1; min-width: 0; }
+    .stage-title { font-weight: 700; font-size: 15px; }
+    .stage-desc { font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .badge-open { background: #d1fae5; color: #065f46; }
+    .badge-locked { background: #e2e8f0; color: #64748b; }
+    .hidden { display: none !important; }
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+    .lesson-content h2 {
+      font-size: 18px;
+      margin: 20px 0 10px;
+    }
+    .lesson-content p, .lesson-content li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .lesson-content ul { padding-right: 20px; margin-bottom: 12px; }
+    .quiz-option {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .quiz-option:hover, .quiz-option.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .quiz-option input { margin-left: 8px; }
+    .result-box {
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .result-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 16px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+    .nav-back {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== صفحه اصلی ========== -->
+  <div id="page-home" class="page active">
+    <header>
+      <div class="container header-inner">
+        <div class="logo">
+          <div class="logo-icon">EM</div>
+          <span>English Master</span>
+        </div>
+        <button class="btn btn-primary" onclick="showPage('stages')">شروع یادگیری</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>زبان انگلیسی را از صفر<br>تا تسلط یاد بگیر</h1>
+        <p>۱۲ مرحله آموزشی · آزمون واقعی · پیشرفت شخصی</p>
+        <button class="btn" style="background:white;color:#4338ca;font-size:16px;padding:12px 28px" onclick="showPage('stages')">
+          شروع رایگان
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">۱۲ مرحله تا تسلط</h2>
+        <p class="section-desc">درس‌ها به ترتیب باز می‌شوند</p>
+
+        <div id="stages-preview"></div>
+
+        <div style="text-align:center;margin-top:20px">
+          <button class="btn btn-primary" onclick="showPage('stages')">مشاهده همه مراحل</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      English Master © ۱۴۰۴ · نسخه نمایشی
+    </footer>
+  </div>
+
+  <!-- ========== صفحه مراحل ========== -->
+  <div id="page-stages" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('home');return false">← صفحه اصلی</a>
+        <strong>مراحل آموزشی</strong>
+        <div style="width:60px"></div>
+      </div>
+    </header>
+    <div class="container section">
+      <p class="section-desc">با قبولی در آزمون هر درس، درس بعدی باز می‌شود</p>
+      <div id="stages-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== صفحه درس ========== -->
+  <div id="page-lesson" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('stages');return false">← مراحل</a>
+        <strong id="lesson-title-header">درس</strong>
+        <div style="width:60px"></div>
+      </div>
+    </header>
+    <div class="container section" style="max-width:700px">
+      <div class="card" style="background:#eef2ff;border-color:#c7d2fe;margin-bottom:16px">
+        <div style="font-size:13px;color:#4338ca;font-weight:600;margin-bottom:4px">هدف آموزشی</div>
+        <div id="lesson-objective" style="font-size:14px"></div>
+      </div>
+
+      <div class="card lesson-content" id="lesson-body"></div>
+
+      <div class="card" style="background:#fffbeb;border-color:#fde68a;margin-top:12px">
+        <div style="font-weight:700;color:#92400e;margin-bottom:4px">💡 نکته مهم</div>
+        <div id="lesson-tip" style="font-size:14px;color:#78350f"></div>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:20px" onclick="startQuiz()">
+        شروع آزمون درس
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== صفحه آزمون ========== -->
+  <div id="page-quiz" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('lesson');return false">← درس</a>
+        <strong>آزمون</strong>
+        <div style="width:60px"></div>
+      </div>
+    </header>
+    <div class="container section" style="max-width:600px">
+      <div id="quiz-questions"></div>
+      <button class="btn btn-primary btn-block" id="submit-quiz-btn" onclick="submitQuiz()" disabled>
+        ثبت پاسخ‌ها
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== صفحه نتیجه ========== -->
+  <div id="page-result" class="page">
+    <header>
+      <div class="container header-inner">
+        <div></div>
+        <strong>نتیجه آزمون</strong>
+        <div style="width:60px"></div>
+      </div>
+    </header>
+    <div class="container section">
+      <div class="card result-box">
+        <div id="result-emoji" style="font-size:48px"></div>
+        <h2 id="result-title"></h2>
+        <div class="result-score" id="result-score"></div>
+        <p id="result-message" style="color:var(--muted);margin-bottom:24px"></p>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:280px;margin:0 auto">
+          <button class="btn btn-primary btn-block" id="result-primary-btn"></button>
+          <button class="btn btn-secondary btn-block" onclick="showPage('stages')">بازگشت به مراحل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ========== داده‌ها ==========
+  const STAGES = [
+    { num: 1, title: "مبانی زبان انگلیسی", desc: "الفبا، تلفظ، اعداد، احوال‌پرسی", icon: "🔤" },
+    { num: 2, title: "اجزای کلام", desc: "اسم، فعل، صفت، قید", icon: "📝" },
+    { num: 3, title: "اجزای جمله", desc: "فاعل، مفعول، ترتیب کلمات", icon: "🧩" },
+    { num: 4, title: "افعال انگلیسی", desc: "اشکال فعل و افعال کمکی", icon: "⚡" },
+    { num: 5, title: "۱۲ زمان انگلیسی", desc: "از ساده تا کامل استمراری", icon: "⏰" },
+    { num: 6, title: "ساختارهای پیشرفته", desc: "شرطی، Passive، نقل قول", icon: "🏗️" },
+    { num: 7, title: "ترجمه و جمله‌سازی", desc: "ترجمه دو طرفه", icon: "🔄" },
+    { num: 8, title: "واژگان انگلیسی", desc: "بانک واژگان", icon: "📚" },
+    { num: 9, title: "مکالمه واقعی", desc: "موقعیت‌های روزمره", icon: "💬" },
+    { num: 10, title: "شنیداری و تلفظ", desc: "لهجه و Shadowing", icon: "🎧" },
+    { num: 11, title: "خواندن و نوشتن", desc: "درک مطلب و نگارش", icon: "✍️" },
+    { num: 12, title: "تسلط پیشرفته", desc: "فکر کردن به انگلیسی", icon: "🚀" },
+  ];
+
+  const LESSON = {
+    title: "الفبای انگلیسی",
+    objective: "یادگیری ۲۶ حرف الفبای انگلیسی، تشخیص حروف بزرگ و کوچک و آشنایی با حروف صدادار و بی‌صدا",
+    body: `
+      <h2>الفبای انگلیسی چیست؟</h2>
+      <p>الفبای انگلیسی شامل <strong>۲۶ حرف</strong> است:</p>
+      <p style="font-size:18px;letter-spacing:2px;text-align:center;margin:16px 0;font-family:monospace">
+        A B C D E F G H I J K L M<br>
+        N O P Q R S T U V W X Y Z
+      </p>
+      <p>هر حرف دو شکل دارد:</p>
+      <ul>
+        <li><strong>حروف بزرگ (Capital)</strong>: A, B, C, ...</li>
+        <li><strong>حروف کوچک (Small)</strong>: a, b, c, ...</li>
+      </ul>
+
+      <h2>حروف صدادار (Vowels)</h2>
+      <p>این ۵ حرف همیشه صدادار هستند:</p>
+      <p style="font-size:22px;text-align:center;margin:12px 0"><strong>A E I O U</strong></p>
+      <p>گاهی حرف <strong>Y</strong> هم نقش صدادار دارد (مثل در کلمه my).</p>
+
+      <h2>حروف بی‌صدا (Consonants)</h2>
+      <p>بقیه حروف (۲۱ حرف) بی‌صدا هستند.</p>
+
+      <h2>نکات مهم</h2>
+      <ul>
+        <li>همیشه اسم افراد و ابتدای جمله با حرف بزرگ نوشته می‌شود.</li>
+        <li>حروف صدادار پایه تلفظ کلمات هستند.</li>
+        <li>تمرین کردن تلفظ حروف با صدای بلند خیلی مهم است.</li>
+      </ul>
+    `,
+    tip: "هر روز حروف را با صدای بلند تکرار کنید و سعی کنید کلمات ساده را هجی کنید.",
+    questions: [
+      { q: "الفبای انگلیسی چند حرف دارد؟", options: ["۲۴", "۲۶", "۲۸", "۳۰"], correct: 1 },
+      { q: "کدام یک از حروف زیر صدادار است؟", options: ["B", "C", "E", "G"], correct: 2 },
+      { q: "حرف اول جمله همیشه باید چگونه نوشته شود؟", options: ["حرف کوچک", "حرف بزرگ", "فرقی ندارد", "با عدد"], correct: 1 },
+      { q: "کدام حرف گاهی نقش صدادار دارد؟", options: ["X", "Y", "Z", "W"], correct: 1 },
+      { q: "تعداد حروف بی‌صدا تقریباً چند تاست؟", options: ["۵", "۱۰", "۲۱", "۲۶"], correct: 2 },
+    ]
+  };
+
+  // ========== state ==========
+  let answers = {};
+  let progress = JSON.parse(localStorage.getItem("em_progress") || '{"lesson1": false}');
+
+  // ========== توابع ==========
+  function showPage(name) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + name).classList.add("active");
+    window.scrollTo(0, 0);
+
+    if (name === "stages" || name === "home") renderStages();
+    if (name === "lesson") renderLesson();
+  }
+
+  function renderStages() {
+    const isOpen = (num) => num === 1; // فعلاً فقط مرحله ۱ باز است
+
+    const html = STAGES.map(s => {
+      const open = isOpen(s.num);
+      return `
+        <div class="card stage-item">
+          <div class="stage-num ${open ? "stage-open" : "stage-locked"}">
+            ${open ? s.num : "🔒"}
+          </div>
+          <div class="stage-info">
+            <div class="stage-title">${s.icon} ${s.title}</div>
+            <div class="stage-desc">${s.desc}</div>
+            <span class="badge ${open ? "badge-open" : "badge-locked"}">
+              ${open ? "باز · شروع از اینجا" : "قفل"}
+            </span>
+          </div>
+          ${open ? `<button class="btn btn-primary" style="padding:8px 14px;font-size:13px" onclick="showPage('lesson')">ورود</button>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    const preview = document.getElementById("stages-preview");
+    const list = document.getElementById("stages-list");
+    if (preview) preview.innerHTML = STAGES.slice(0, 4).map(s => {
+      const open = s.num === 1;
+      return `
+        <div class="card stage-item">
+          <div class="stage-num ${open ? "stage-open" : "stage-locked"}">${open ? s.num : "🔒"}</div>
+          <div class="stage-info">
+            <div class="stage-title">${s.icon} ${s.title}</div>
+            <div class="stage-desc">${s.desc}</div>
+          </div>
+        </div>`;
+    }).join("");
+    if (list) list.innerHTML = html;
+  }
+
+  function renderLesson() {
+    document.getElementById("lesson-title-header").textContent = LESSON.title;
+    document.getElementById("lesson-objective").textContent = LESSON.objective;
+    document.getElementById("lesson-body").innerHTML = LESSON.body;
+    document.getElementById("lesson-tip").textContent = LESSON.tip;
+  }
+
+  function startQuiz() {
+    answers = {};
+    const container = document.getElementById("quiz-questions");
+    container.innerHTML = LESSON.questions.map((q, i) => `
+      <div class="card" style="margin-bottom:16px">
+        <div style="font-weight:600;margin-bottom:12px">${i + 1}. ${q.q}</div>
+        ${q.options.map((opt, oi) => `
+          <label class="quiz-option" id="opt-${i}-${oi}">
+            <input type="radio" name="q${i}" value="${oi}" onchange="selectAnswer(${i}, ${oi})" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+    document.getElementById("submit-quiz-btn").disabled = true;
+    showPage("quiz");
+  }
+
+  function selectAnswer(qIndex, optIndex) {
+    answers[qIndex] = optIndex;
+    // highlight
+    LESSON.questions[qIndex].options.forEach((_, oi) => {
+      const el = document.getElementById(`opt-${qIndex}-${oi}`);
+      if (el) el.classList.toggle("selected", oi === optIndex);
+    });
+    // enable submit if all answered
+    document.getElementById("submit-quiz-btn").disabled =
+      Object.keys(answers).length < LESSON.questions.length;
+  }
+
+  function submitQuiz() {
+    let correct = 0;
+    LESSON.questions.forEach((q, i) => {
+      if (answers[i] === q.correct) correct++;
+    });
+    const score = Math.round((correct / LESSON.questions.length) * 100);
+    const passed = score >= 80;
+
+    document.getElementById("result-emoji").textContent = passed ? "🎉" : "😔";
+    document.getElementById("result-title").textContent = passed ? "قبول شدید!" : "نمره کافی نبود";
+    document.getElementById("result-score").textContent = score + "٪";
+    document.getElementById("result-message").textContent = passed
+      ? "آفرین! درس را با موفقیت تمام کردید."
+      : "نمره قبولی ۸۰٪ است. می‌توانید دوباره تلاش کنید.";
+
+    const btn = document.getElementById("result-primary-btn");
+    if (passed) {
+      progress.lesson1 = true;
+      localStorage.setItem("em_progress", JSON.stringify(progress));
+      btn.textContent = "بازگشت به مراحل";
+      btn.onclick = () => showPage("stages");
+    } else {
+      btn.textContent = "تلاش مجدد";
+      btn.onclick = () => startQuiz();
+    }
+
+    showPage("result");
+  }
+
+  // شروع
+  renderStages();
+</script>
+</body>
+</html>
