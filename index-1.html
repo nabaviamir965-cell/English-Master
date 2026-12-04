@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>English Master | آموزش زبان انگلیسی</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .coins-badge {
+      background: #fffbeb;
+      color: #b45309;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-block { width: 100%; padding: 14px; font-size: 15px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 50%, #10b981 100%);
+      color: white;
+      padding: 40px 16px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 26px; margin-bottom: 10px; line-height: 1.4; }
+    .hero p { opacity: 0.9; margin-bottom: 20px; font-size: 14px; }
+    .section { padding: 28px 0; }
+    .section-title { text-align: center; font-size: 20px; margin-bottom: 6px; }
+    .section-desc { text-align: center; color: var(--muted); margin-bottom: 20px; font-size: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .stage-item { display: flex; align-items: center; gap: 12px; }
+    .stage-num {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
+    }
+    .stage-open { background: #e0e7ff; color: #4338ca; }
+    .stage-locked { background: #f1f5f9; color: #94a3b8; }
+    .stage-info { flex: 1; min-width: 0; }
+    .stage-title { font-weight: 700; font-size: 14px; }
+    .stage-desc { font-size: 12px; color: var(--muted); }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      display: inline-block; margin-top: 3px;
+    }
+    .badge-open { background: #d1fae5; color: #065f46; }
+    .badge-locked { background: #e2e8f0; color: #64748b; }
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+    .lesson-content h2 { font-size: 17px; margin: 18px 0 8px; }
+    .lesson-content p, .lesson-content li { margin-bottom: 7px; font-size: 14px; }
+    .lesson-content ul { padding-right: 18px; margin-bottom: 10px; }
+    .quiz-option {
+      display: block; padding: 11px 13px;
+      border: 1px solid var(--border); border-radius: 11px;
+      margin-bottom: 7px; cursor: pointer; transition: 0.15s;
+    }
+    .quiz-option:hover, .quiz-option.selected {
+      border-color: var(--primary); background: #eef2ff;
+    }
+    .quiz-option input { margin-left: 7px; }
+    .result-box { text-align: center; padding: 28px 14px; }
+    .result-score { font-size: 44px; font-weight: 800; color: var(--primary); margin: 12px 0; }
+    footer {
+      text-align: center; padding: 20px 14px; color: var(--muted);
+      font-size: 12px; border-top: 1px solid var(--border); margin-top: 24px;
+    }
+    .nav-back { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .feature-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
+    }
+    .feature-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: center; cursor: pointer;
+    }
+    .feature-card:active { transform: scale(0.98); }
+    .feature-icon { font-size: 28px; margin-bottom: 6px; }
+    .feature-title { font-weight: 700; font-size: 13px; }
+    .feature-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .chat-box {
+      background: #f1f5f9; border-radius: 14px; padding: 12px;
+      height: 320px; overflow-y: auto; margin-bottom: 12px;
+    }
+    .msg {
+      max-width: 85%; padding: 10px 12px; border-radius: 12px;
+      margin-bottom: 8px; font-size: 13px; line-height: 1.5;
+    }
+    .msg-ai { background: white; border: 1px solid var(--border); }
+    .msg-user { background: var(--primary); color: white; margin-right: auto; margin-left: 0; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input {
+      flex: 1; padding: 12px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 14px; font-family: inherit;
+    }
+    .cost-hint { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== صفحه اصلی ========== -->
+  <div id="page-home" class="page active">
+    <header>
+      <div class="container header-inner">
+        <div class="logo">
+          <div class="logo-icon">EM</div>
+          <span>English Master</span>
+        </div>
+        <div class="coins-badge" id="coins-display">🪙 ۰</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>زبان انگلیسی را از صفر<br>تا تسلط یاد بگیر</h1>
+        <p>۱۲ مرحله · آزمون · سکه · معلم هوشمند</p>
+        <button class="btn" style="background:white;color:#4338ca;font-size:15px;padding:11px 26px" onclick="showPage('dashboard')">
+          ورود به داشبورد
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">امکانات</h2>
+        <div class="feature-grid">
+          <div class="feature-card" onclick="showPage('stages')">
+            <div class="feature-icon">📚</div>
+            <div class="feature-title">۱۲ مرحله</div>
+            <div class="feature-desc">از مبتدی تا پیشرفته</div>
+          </div>
+          <div class="feature-card" onclick="showPage('ai')">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-title">معلم هوشمند</div>
+            <div class="feature-desc">پرسش و پاسخ</div>
+          </div>
+          <div class="feature-card" onclick="showPage('wallet')">
+            <div class="feature-icon">🪙</div>
+            <div class="feature-title">کیف پول سکه</div>
+            <div class="feature-desc">پاداش یادگیری</div>
+          </div>
+          <div class="feature-card" onclick="showPage('stages')">
+            <div class="feature-icon">✅</div>
+            <div class="feature-title">آزمون واقعی</div>
+            <div class="feature-desc">نمره و پیشرفت</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>English Master · نسخه نمایشی HTML</footer>
+  </div>
+
+  <!-- ========== داشبورد ========== -->
+  <div id="page-dashboard" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('home');return false">← خانه</a>
+        <strong>داشبورد</strong>
+        <div class="coins-badge" id="coins-display2">🪙 ۰</div>
+      </div>
+    </header>
+    <div class="container section">
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:white;border:none">
+        <div style="font-size:13px;opacity:0.9">موجودی سکه</div>
+        <div style="font-size:36px;font-weight:800;margin:6px 0" id="dash-coins">۰</div>
+        <div style="font-size:12px;opacity:0.85">با یادگیری سکه بگیر و از معلم هوشمند استفاده کن</div>
+      </div>
+
+      <div class="feature-grid" style="margin-top:14px">
+        <div class="feature-card" onclick="showPage('stages')">
+          <div class="feature-icon">📚</div>
+          <div class="feature-title">مراحل آموزشی</div>
+        </div>
+        <div class="feature-card" onclick="showPage('ai')">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">معلم هوشمند</div>
+        </div>
+        <div class="feature-card" onclick="showPage('wallet')">
+          <div class="feature-icon">🪙</div>
+          <div class="feature-title">کیف پول</div>
+        </div>
+        <div class="feature-card" onclick="showPage('home')">
+          <div class="feature-icon">🏠</div>
+          <div class="feature-title">صفحه اصلی</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== مراحل ========== -->
+  <div id="page-stages" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('dashboard');return false">← داشبورد</a>
+        <strong>مراحل آموزشی</strong>
+        <div class="coins-badge" id="coins-display3">🪙 ۰</div>
+      </div>
+    </header>
+    <div class="container section">
+      <p class="section-desc">درس‌ها به ترتیب باز می‌شوند</p>
+      <div id="stages-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== درس ========== -->
+  <div id="page-lesson" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('stages');return false">← مراحل</a>
+        <strong id="lesson-title-header">درس</strong>
+        <div style="width:50px"></div>
+      </div>
+    </header>
+    <div class="container section" style="max-width:700px">
+      <div class="card" style="background:#eef2ff;border-color:#c7d2fe">
+        <div style="font-size:12px;color:#4338ca;font-weight:600">هدف آموزشی</div>
+        <div id="lesson-objective" style="font-size:13px"></div>
+      </div>
+      <div class="card lesson-content" id="lesson-body"></div>
+      <div class="card" style="background:#fffbeb;border-color:#fde68a">
+        <div style="font-weight:700;color:#92400e;font-size:13px">💡 نکته</div>
+        <div id="lesson-tip" style="font-size:13px;color:#78350f"></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="startQuiz()">شروع آزمون درس</button>
+    </div>
+  </div>
+
+  <!-- ========== آزمون ========== -->
+  <div id="page-quiz" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('lesson');return false">← درس</a>
+        <strong>آزمون</strong>
+        <div style="width:50px"></div>
+      </div>
+    </header>
+    <div class="container section" style="max-width:600px">
+      <div id="quiz-questions"></div>
+      <button class="btn btn-primary btn-block" id="submit-quiz-btn" onclick="submitQuiz()" disabled>ثبت پاسخ‌ها</button>
+    </div>
+  </div>
+
+  <!-- ========== نتیجه ========== -->
+  <div id="page-result" class="page">
+    <header>
+      <div class="container header-inner">
+        <div></div>
+        <strong>نتیجه آزمون</strong>
+        <div style="width:50px"></div>
+      </div>
+    </header>
+    <div class="container section">
+      <div class="card result-box">
+        <div id="result-emoji" style="font-size:44px"></div>
+        <h2 id="result-title" style="font-size:20px"></h2>
+        <div class="result-score" id="result-score"></div>
+        <p id="result-message" style="color:var(--muted);margin-bottom:8px;font-size:14px"></p>
+        <p id="result-coins" style="color:#b45309;font-weight:700;margin-bottom:20px;font-size:14px"></p>
+        <div style="display:flex;flex-direction:column;gap:8px;max-width:260px;margin:0 auto">
+          <button class="btn btn-primary btn-block" id="result-primary-btn"></button>
+          <button class="btn btn-secondary btn-block" onclick="showPage('stages')">بازگشت به مراحل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== کیف پول ========== -->
+  <div id="page-wallet" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('dashboard');return false">← داشبورد</a>
+        <strong>کیف پول سکه</strong>
+        <div style="width:50px"></div>
+      </div>
+    </header>
+    <div class="container section">
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#f59e0b,#f97316);color:white;border:none">
+        <div style="font-size:13px;opacity:0.9">موجودی فعلی</div>
+        <div style="font-size:40px;font-weight:800;margin:8px 0" id="wallet-coins">۰ 🪙</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:10px;font-size:14px">تعرفه معلم هوشمند</div>
+        <div style="font-size:13px;color:var(--muted);line-height:2">
+          <div style="display:flex;justify-content:space-between"><span>هر پرسش</span><span>۵ سکه</span></div>
+          <div style="display:flex;justify-content:space-between"><span>پاداش قبولی آزمون</span><span>+۲۰ سکه</span></div>
+          <div style="display:flex;justify-content:space-between"><span>پاداش ثبت‌نام</span><span>+۵۰ سکه</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px;font-size:14px">تاریخچه</div>
+        <div id="tx-list" style="font-size:13px;color:var(--muted)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== معلم هوشمند ========== -->
+  <div id="page-ai" class="page">
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="nav-back" onclick="showPage('dashboard');return false">← داشبورد</a>
+        <strong>معلم هوشمند</strong>
+        <div class="coins-badge" id="coins-display4">🪙 ۰</div>
+      </div>
+    </header>
+    <div class="container section" style="max-width:600px">
+      <div class="cost-hint">هر پرسش = ۵ سکه</div>
+      <div class="chat-box" id="chat-box">
+        <div class="msg msg-ai">سلام! من معلم هوشمند English Master هستم.<br>هر سؤالی درباره گرامر، واژگان یا مکالمه داری بپرس.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chat-input" placeholder="سؤال خود را بنویس..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="btn btn-primary" onclick="sendChat()">ارسال</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const STAGES = [
+    { num:1, title:"مبانی زبان انگلیسی", desc:"الفبا، تلفظ، اعداد، احوال‌پرسی", icon:"🔤" },
+    { num:2, title:"اجزای کلام", desc:"اسم، فعل، صفت، قید", icon:"📝" },
+    { num:3, title:"اجزای جمله", desc:"فاعل، مفعول، ترتیب کلمات", icon:"🧩" },
+    { num:4, title:"افعال انگلیسی", desc:"اشکال فعل و افعال کمکی", icon:"⚡" },
+    { num:5, title:"۱۲ زمان انگلیسی", desc:"از ساده تا کامل استمراری", icon:"⏰" },
+    { num:6, title:"ساختارهای پیشرفته", desc:"شرطی، Passive، نقل قول", icon:"🏗️" },
+    { num:7, title:"ترجمه و جمله‌سازی", desc:"ترجمه دو طرفه", icon:"🔄" },
+    { num:8, title:"واژگان انگلیسی", desc:"بانک واژگان", icon:"📚" },
+    { num:9, title:"مکالمه واقعی", desc:"موقعیت‌های روزمره", icon:"💬" },
+    { num:10, title:"شنیداری و تلفظ", desc:"لهجه و Shadowing", icon:"🎧" },
+    { num:11, title:"خواندن و نوشتن", desc:"درک مطلب و نگارش", icon:"✍️" },
+    { num:12, title:"تسلط پیشرفته", desc:"فکر کردن به انگلیسی", icon:"🚀" },
+  ];
+
+  const LESSON = {
+    title: "الفبای انگلیسی",
+    objective: "یادگیری ۲۶ حرف الفبای انگلیسی و حروف صدادار و بی‌صدا",
+    body: `
+      <h2>الفبای انگلیسی</h2>
+      <p>الفبای انگلیسی <strong>۲۶ حرف</strong> دارد:</p>
+      <p style="font-size:17px;letter-spacing:1px;text-align:center;margin:12px 0;font-family:monospace">
+        A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z
+      </p>
+      <h2>حروف صدادار (Vowels)</h2>
+      <p style="font-size:20px;text-align:center;margin:10px 0"><strong>A E I O U</strong></p>
+      <p>گاهی <strong>Y</strong> هم صدادار است (مثل my).</p>
+      <h2>حروف بی‌صدا</h2>
+      <p>بقیه ۲۱ حرف بی‌صدا هستند.</p>
+      <h2>نکات مهم</h2>
+      <ul>
+        <li>ابتدای جمله و اسم خاص با حرف بزرگ نوشته می‌شود.</li>
+        <li>حروف صدادار پایه تلفظ هستند.</li>
+        <li>تلفظ حروف را با صدای بلند تمرین کنید.</li>
+      </ul>
+    `,
+    tip: "هر روز حروف را با صدای بلند تکرار کنید.",
+    questions: [
+      { q: "الفبای انگلیسی چند حرف دارد؟", options: ["۲۴","۲۶","۲۸","۳۰"], correct: 1 },
+      { q: "کدام حرف صدادار است؟", options: ["B","C","E","G"], correct: 2 },
+      { q: "حرف اول جمله چگونه نوشته می‌شود؟", options: ["کوچک","بزرگ","فرقی ندارد","با عدد"], correct: 1 },
+      { q: "کدام حرف گاهی صدادار است؟", options: ["X","Y","Z","W"], correct: 1 },
+      { q: "تعداد حروف بی‌صدا؟", options: ["۵","۱۰","۲۱","۲۶"], correct: 2 },
+    ]
+  };
+
+  // پاسخ‌های ساده معلم هوشمند (بدون API واقعی)
+  const AI_REPLIES = {
+    "حرف": "الفبای انگلیسی ۲۶ حرف دارد. حروف صدادار عبارتند از: A E I O U",
+    "صدادار": "حروف صدادار انگلیسی: A, E, I, O, U هستند. گاهی Y هم نقش صدادار دارد.",
+    "فعل": "فعل (Verb) کلمه‌ای است که انجام کار یا حالت را نشان می‌دهد. مثل: go, eat, is, are",
+    "اسم": "اسم (Noun) نام شخص، مکان یا چیز است. مثل: book, teacher, Iran",
+    "زمان": "انگلیسی ۱۲ زمان اصلی دارد. مهم‌ترین‌ها: Present Simple, Past Simple, Future Simple, Present Continuous",
+    "سلام": "سلام! خوش اومدی. چه سؤالی درباره زبان انگلیسی داری؟",
+    "default": "سؤال جالبی پرسیدی! در نسخه کامل با اتصال به هوش مصنوعی واقعی، پاسخ دقیق‌تری می‌گیری. فعلاً می‌تونی درباره حروف، فعل، اسم، زمان‌ها و گرامر پایه بپرسی."
+  };
+
+  let state = JSON.parse(localStorage.getItem("em_state") || '{"coins":50,"tx":[{"type":"پاداش ثبت‌نام","amount":50,"date":new Date().toLocaleDateString("fa-IR")}],"lesson1Done":false}');
+  let answers = {};
+
+  function save() {
+    localStorage.setItem("em_state", JSON.stringify(state));
+    updateCoinsUI();
+  }
+
+  function updateCoinsUI() {
+    const t = "🪙 " + state.coins.toLocaleString("fa-IR");
+    ["coins-display","coins-display2","coins-display3","coins-display4"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t;
+    });
+    const d = document.getElementById("dash-coins");
+    if (d) d.textContent = state.coins.toLocaleString("fa-IR");
+    const w = document.getElementById("wallet-coins");
+    if (w) w.textContent = state.coins.toLocaleString("fa-IR") + " 🪙";
+  }
+
+  function addCoins(amount, reason) {
+    state.coins += amount;
+    state.tx.unshift({ type: reason, amount, date: new Date().toLocaleDateString("fa-IR") });
+    save();
+  }
+
+  function spendCoins(amount) {
+    if (state.coins < amount) return false;
+    state.coins -= amount;
+    state.tx.unshift({ type: "مصرف معلم هوشمند", amount: -amount, date: new Date().toLocaleDateString("fa-IR") });
+    save();
+    return true;
+  }
+
+  function showPage(name) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + name).classList.add("active");
+    window.scrollTo(0, 0);
+    updateCoinsUI();
+    if (name === "stages") renderStages();
+    if (name === "lesson") renderLesson();
+    if (name === "wallet") renderWallet();
+  }
+
+  function renderStages() {
+    document.getElementById("stages-list").innerHTML = STAGES.map(s => {
+      const open = s.num === 1;
+      return `<div class="card stage-item">
+        <div class="stage-num ${open?"stage-open":"stage-locked"}">${open?s.num:"🔒"}</div>
+        <div class="stage-info">
+          <div class="stage-title">${s.icon} ${s.title}</div>
+          <div class="stage-desc">${s.desc}</div>
+          <span class="badge ${open?"badge-open":"badge-locked"}">${open?"باز":"قفل"}</span>
+        </div>
+        ${open?`<button class="btn btn-primary" style="padding:7px 12px;font-size:12px" onclick="showPage('lesson')">ورود</button>`:""}
+      </div>`;
+    }).join("");
+  }
+
+  function renderLesson() {
+    document.getElementById("lesson-title-header").textContent = LESSON.title;
+    document.getElementById("lesson-objective").textContent = LESSON.objective;
+    document.getElementById("lesson-body").innerHTML = LESSON.body;
+    document.getElementById("lesson-tip").textContent = LESSON.tip;
+  }
+
+  function renderWallet() {
+    updateCoinsUI();
+    document.getElementById("tx-list").innerHTML = state.tx.slice(0,10).map(t =>
+      `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9">
+        <span>${t.type}</span>
+        <span style="color:${t.amount>0?"#059669":"#dc2626"}">${t.amount>0?"+":""}${t.amount}</span>
+      </div>`
+    ).join("") || "<div>هنوز تراکنشی نیست</div>";
+  }
+
+  function startQuiz() {
+    answers = {};
+    document.getElementById("quiz-questions").innerHTML = LESSON.questions.map((q,i) => `
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-weight:600;margin-bottom:10px;font-size:14px">${i+1}. ${q.q}</div>
+        ${q.options.map((opt,oi) => `
+          <label class="quiz-option" id="opt-${i}-${oi}">
+            <input type="radio" name="q${i}" value="${oi}" onchange="selectAnswer(${i},${oi})" />
+            ${opt}
+          </label>`).join("")}
+      </div>`).join("");
+    document.getElementById("submit-quiz-btn").disabled = true;
+    showPage("quiz");
+  }
+
+  function selectAnswer(qi, oi) {
+    answers[qi] = oi;
+    LESSON.questions[qi].options.forEach((_, o) => {
+      const el = document.getElementById(`opt-${qi}-${o}`);
+      if (el) el.classList.toggle("selected", o === oi);
+    });
+    document.getElementById("submit-quiz-btn").disabled = Object.keys(answers).length < LESSON.questions.length;
+  }
+
+  function submitQuiz() {
+    let correct = 0;
+    LESSON.questions.forEach((q,i) => { if (answers[i] === q.correct) correct++; });
+    const score = Math.round((correct / LESSON.questions.length) * 100);
+    const passed = score >= 80;
+
+    document.getElementById("result-emoji").textContent = passed ? "🎉" : "😔";
+    document.getElementById("result-title").textContent = passed ? "قبول شدید!" : "نمره کافی نبود";
+    document.getElementById("result-score").textContent = score + "٪";
+    document.getElementById("result-message").textContent = passed
+      ? "آفرین! درس را با موفقیت تمام کردید."
+      : "نمره قبولی ۸۰٪ است. دوباره تلاش کنید.";
+
+    if (passed && !state.lesson1Done) {
+      addCoins(20, "پاداش قبولی آزمون الفبا");
+      state.lesson1Done = true;
+      save();
+      document.getElementById("result-coins").textContent = "+۲۰ سکه به حسابت اضافه شد!";
+    } else {
+      document.getElementById("result-coins").textContent = "";
+    }
+
+    const btn = document.getElementById("result-primary-btn");
+    if (passed) {
+      btn.textContent = "بازگشت به مراحل";
+      btn.onclick = () => showPage("stages");
+    } else {
+      btn.textContent = "تلاش مجدد";
+      btn.onclick = () => startQuiz();
+    }
+    showPage("result");
+  }
+
+  function sendChat() {
+    const input = document.getElementById("chat-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    if (!spendCoins(5)) {
+      alert("سکه کافی نداری! با قبولی در آزمون‌ها سکه بگیر.");
+      return;
+    }
+
+    const box = document.getElementById("chat-box");
+    box.innerHTML += `<div class="msg msg-user">${text}</div>`;
+    input.value = "";
+
+    // پاسخ ساده بر اساس کلمه کلیدی
+    let reply = AI_REPLIES.default;
+    for (const key of Object.keys(AI_REPLIES)) {
+      if (key !== "default" && text.includes(key)) {
+        reply = AI_REPLIES[key];
+        break;
+      }
+    }
+
+    setTimeout(() => {
+      box.innerHTML += `<div class="msg msg-ai">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }, 600);
+  }
+
+  // شروع
+  updateCoinsUI();
+</script>
+</body>
+</html>
